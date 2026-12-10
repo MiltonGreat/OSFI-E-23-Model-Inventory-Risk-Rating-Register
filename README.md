@@ -1,4 +1,5 @@
-# Enterprise Model Risk Management (MRM) Inventory & Governance Register
+#     OSFI-E-23-Model-Inventory-Risk-Rating-Register
+
 **Aligned with OSFI Guideline E-23 & Federal Reserve SR 11-7**
 
 An end-to-end Model Risk Management (MRM) and Governance, Risk, and Compliance (GRC) portfolio project cataloging **15 models across Credit Risk, Fraud Detection, and AI/ML Scoring**. Each model is extracted and evaluated against a standardized **17-field OSFI E-23 Appendix A inventory schema** using strict empirical provenance tagging (`[OBSERVED]`, `[DERIVED]`, `[NOT IN SOURCE]`).
