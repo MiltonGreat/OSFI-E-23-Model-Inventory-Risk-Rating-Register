@@ -1,4 +1,4 @@
-#     OSFI-E-23-Model-Inventory-Risk-Rating-Register
+#     OSFI E-23 Model Inventory Risk Rating Register
 
 **Aligned with OSFI Guideline E-23 & Federal Reserve SR 11-7**
 
