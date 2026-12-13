@@ -1,29 +1,47 @@
-#     OSFI E-23 Model Inventory Risk Rating Register
+# OSFI E-23 Model Inventory & Risk Rating Register
 
-**Aligned with OSFI Guideline E-23 & Federal Reserve SR 11-7**
+**A sample model inventory register aligned with OSFI Guideline E-23 (Model Risk Management, effective May 2027).**
 
-An end-to-end Model Risk Management (MRM) and Governance, Risk, and Compliance (GRC) portfolio project cataloging **15 models across Credit Risk, Fraud Detection, and AI/ML Scoring**. Each model is extracted and evaluated against a standardized **17-field OSFI E-23 Appendix A inventory schema** using strict empirical provenance tagging (`[OBSERVED]`, `[DERIVED]`, `[NOT IN SOURCE]`).
+## What This Is
 
----
+This repository contains a model inventory and risk rating register for a fictional Canadian financial institution. It demonstrates the operational backbone of a model risk management function: a complete, tiered inventory of models with ownership, risk ratings, validation status, and monitoring cadence.
 
-## Project Objectives
-* **Enterprise Inventory Standardization:** Map heterogeneous ML/statistical scripts into an audit-ready OSFI E-23 Appendix A register enriched with portfolio risk drivers and data limitation disclosures.
-* **Strict Empirical Traceability:** Separate facts directly observable in code/outputs (`[OBSERVED]`) from structural mappings (`[DERIVED]`) and unpopulated governance metadata (`[NOT IN SOURCE]`) to prevent compliance hallucinations.
-* **Lifecycle & Effective Challenge Controls:** Document data leakage exclusions, probability calibration diagnostics, fairness/disparate impact screens, synthetic-target limitations, and formal model retirement criteria (PSI drift, bootstrap PR-AUC lift, and SHA-256 artifact archiving).
+The register is populated with 15 sample models drawn from real-world datasets (Lending Club, Fannie Mae, Home Credit, IEEE-CIS, bank marketing, bank churn, and credit card fraud). It is not a validation report and does not itself authorize or reject any model. It is the register that a validation function would use to know what exists, who owns it, and when it was last reviewed.
 
----
+## Why E-23 Matters
 
-## Repository Architecture
-```text
-├── inventory/
-│   ├── master_model_inventory.xlsx    # Formatted 15-model register + gap summary dashboard
-│   ├── master_model_inventory.csv     # Flat CSV register
-│   └── extraction_schema.md           # 17-field schema & provenance rules
-├── notebooks/
-│   ├── 01_credit_risk/                # PD scorecards, challengers, legacy PD, limit & behavioral models
-│   ├── 02_fraud_detection/            # Card auth, velocity/anomaly, CNP/device, vendor proxy, prior-gen fraud
-│   └── 03_ai_ml_scoring/              # SHAP/LIME triage, application anomaly, propensity & churn models
-└── governance_artifacts/
-    ├── model_cards/                   # HTML Model Cards (OSFI E-23 / CHRA aligned)
-    ├── retirement_memos/              # Model retirement memos & SHA-256 audit logs
-    └── gap_remediation_log.md         # Register-wide [NOT IN SOURCE] governance gap tracker
+OSFI E-23 expands the definition of "model" to include AI/ML and vendor models, and requires federally regulated financial institutions to maintain a complete inventory with risk ratings, ownership, and ongoing monitoring. This register demonstrates that requirement in practice.
+
+## What the Register Contains
+
+| Field | Description |
+| :--- | :--- |
+| Model ID | Unique identifier (e.g., MDL-001) |
+| Model Name | Descriptive name |
+| Model Type | Statistical, AI/ML, vendor, rules-based |
+| Owner | Business line accountable for the model |
+| Developer | Team that built the model |
+| Risk Tier | Tier 1 (High) to Tier 4 (Low) |
+| Inherent Risk | Risk before controls |
+| Residual Risk | Risk after controls |
+| Validation Status | Validated / In Progress / Not Started |
+| Last Review Date | Date of last validation or review |
+| Next Review Date | Scheduled next review |
+| Monitoring Status | Active / Inactive |
+| Known Limitations | Documented limitations (e.g., data gaps, fairness concerns) |
+| Decommission Status | In production / Retired / Under review |
+
+## Methodology
+
+The risk tiering methodology is documented in `tiering_methodology.md`. It uses three factors: financial materiality, model complexity, and usage scale. AI/ML models receive a higher complexity score due to opacity, explainability burden, and drift characteristics.
+
+## What This Demonstrates
+
+- Model inventory design aligned with OSFI E-23 Appendix 1
+- Risk tiering methodology for AI/ML and traditional models
+- Data governance discipline (ownership, review cadence, limitation disclosure)
+- Documentation that supports audit and regulatory examination
+
+## Limitations
+
+This is a portfolio artifact. The models are drawn from public datasets and are not production models at a regulated institution. The register is a demonstration of methodology, not a regulatory filing.
